@@ -1,0 +1,47 @@
+{
+  "app": {
+    "name": "ChatApp",
+    "tagline": "Chat freely, anonymously, intelligently"
+  },
+  "auth": {
+    "welcome": "Welcome",
+    "signIn": "Sign in",
+    "signUp": "Sign up",
+    "signOut": "Sign out",
+    "email": "Email",
+    "phone": "Phone",
+    "password": "Password",
+    "displayName": "Display name",
+    "useEmail": "Use email",
+    "usePhone": "Use phone",
+    "sendCode": "Send code",
+    "verifyCode": "Verify code",
+    "verificationCode": "Verification code",
+    "submit": "Submit",
+    "noAccount": "Don't have an account?",
+    "haveAccount": "Already have an account?",
+    "errorGeneric": "Something went wrong. Please try again.",
+    "checkEmail": "Check your email for the verification link."
+  },
+  "chats": {
+    "title": "Chats",
+    "newChat": "New chat",
+    "empty": "No chats yet. Start a conversation!",
+    "you": "You",
+    "anonymous": "Anonymous",
+    "searchPlaceholder": "Search by email or phone"
+  },
+  "chat": {
+    "messagePlaceholder": "Type a message...",
+    "send": "Send",
+    "anonymousMode": "Send as anonymous",
+    "today": "Today",
+    "yesterday": "Yesterday"
+  },
+  "settings": {
+    "title": "Settings",
+    "language": "Language",
+    "english": "English",
+    "hebrew": "עברית"
+  }
+}

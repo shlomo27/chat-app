@@ -1,0 +1,47 @@
+{
+  "app": {
+    "name": "צ'אט",
+    "tagline": "לדבר בחופשיות, באנונימיות, בחוכמה"
+  },
+  "auth": {
+    "welcome": "ברוכים הבאים",
+    "signIn": "התחברות",
+    "signUp": "הרשמה",
+    "signOut": "התנתקות",
+    "email": "אימייל",
+    "phone": "טלפון",
+    "password": "סיסמה",
+    "displayName": "שם תצוגה",
+    "useEmail": "התחבר עם אימייל",
+    "usePhone": "התחבר עם טלפון",
+    "sendCode": "שלח קוד",
+    "verifyCode": "אמת קוד",
+    "verificationCode": "קוד אימות",
+    "submit": "שלח",
+    "noAccount": "אין לך חשבון?",
+    "haveAccount": "כבר יש לך חשבון?",
+    "errorGeneric": "משהו השתבש. נסה שוב.",
+    "checkEmail": "בדוק את האימייל שלך לקבלת קישור האימות."
+  },
+  "chats": {
+    "title": "צ'אטים",
+    "newChat": "צ'אט חדש",
+    "empty": "אין עדיין צ'אטים. התחל שיחה!",
+    "you": "אתה",
+    "anonymous": "אנונימי",
+    "searchPlaceholder": "חפש לפי אימייל או טלפון"
+  },
+  "chat": {
+    "messagePlaceholder": "כתוב הודעה...",
+    "send": "שלח",
+    "anonymousMode": "שלח כאנונימי",
+    "today": "היום",
+    "yesterday": "אתמול"
+  },
+  "settings": {
+    "title": "הגדרות",
+    "language": "שפה",
+    "english": "English",
+    "hebrew": "עברית"
+  }
+}
