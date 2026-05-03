@@ -63,10 +63,12 @@ cp .env.example .env
 ### 3. Install + run
 
 ```bash
-npm install
+npm install --legacy-peer-deps
 npm run start          # opens Expo Dev Tools
 # then press: i (iOS sim) / a (Android) / w (web)
 ```
+
+> **Note:** `--legacy-peer-deps` is required because Expo SDK 51 pins React 18.2.0 while a transitive dep of `react-native-web` advertises a peer of `react@^18.3.1`. The runtime works fine on 18.2.0 — this is just npm being strict.
 
 To run on a physical device install **Expo Go** from the App Store / Play Store and scan the QR code.
 
