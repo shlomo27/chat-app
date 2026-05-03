@@ -5,15 +5,23 @@ import { createClient } from '@supabase/supabase-js';
 const supabaseUrl = process.env.EXPO_PUBLIC_SUPABASE_URL ?? '';
 const supabaseAnonKey = process.env.EXPO_PUBLIC_SUPABASE_ANON_KEY ?? '';
 
-if (!supabaseUrl || !supabaseAnonKey) {
+export const isSupabaseConfigured = Boolean(supabaseUrl && supabaseAnonKey);
+
+if (!isSupabaseConfigured) {
   // eslint-disable-next-line no-console
   console.warn(
     '[supabase] Missing EXPO_PUBLIC_SUPABASE_URL or EXPO_PUBLIC_SUPABASE_ANON_KEY. ' +
-      'Copy .env.example to .env and fill in your project credentials.',
+      'The UI will render but auth/data calls will fail. ' +
+      'Copy .env.example to .env and fill in your project credentials, then restart the dev server.',
   );
 }
 
-export const supabase = createClient(supabaseUrl, supabaseAnonKey, {
+// Use placeholder values when not configured so the client constructor doesn't throw.
+// Any actual call will fail with a network error, which we surface in the auth screens.
+const effectiveUrl = supabaseUrl || 'https://placeholder.supabase.co';
+const effectiveKey = supabaseAnonKey || 'placeholder-anon-key';
+
+export const supabase = createClient(effectiveUrl, effectiveKey, {
   auth: {
     storage: AsyncStorage,
     autoRefreshToken: true,

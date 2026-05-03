@@ -13,7 +13,7 @@ import { SafeAreaView } from 'react-native-safe-area-context';
 import { Link } from 'expo-router';
 import { useTranslation } from 'react-i18next';
 
-import { supabase } from '@/lib/supabase';
+import { isSupabaseConfigured, supabase } from '@/lib/supabase';
 import { colors, radius, spacing } from '@/lib/theme';
 
 type Mode = 'email' | 'phone';
@@ -81,6 +81,17 @@ export default function SignIn() {
           <Text style={styles.title}>{t('auth.welcome')}</Text>
           <Text style={styles.subtitle}>{t('app.tagline')}</Text>
         </View>
+
+        {!isSupabaseConfigured && (
+          <View style={styles.warning}>
+            <Text style={styles.warningTitle}>Supabase not configured</Text>
+            <Text style={styles.warningText}>
+              Create a project at supabase.com, run supabase/schema.sql, then copy
+              .env.example to .env and fill in EXPO_PUBLIC_SUPABASE_URL and
+              EXPO_PUBLIC_SUPABASE_ANON_KEY. Restart the dev server after editing .env.
+            </Text>
+          </View>
+        )}
 
         <View style={styles.tabs}>
           <Pressable
@@ -256,4 +267,14 @@ const styles = StyleSheet.create({
   },
   footerText: { color: colors.textMuted },
   link: { color: colors.primary, fontWeight: '600' },
+  warning: {
+    backgroundColor: 'rgba(239, 68, 68, 0.12)',
+    borderColor: colors.danger,
+    borderWidth: 1,
+    borderRadius: radius.md,
+    padding: spacing.md,
+    marginBottom: spacing.lg,
+  },
+  warningTitle: { color: colors.danger, fontWeight: '700', marginBottom: spacing.xs },
+  warningText: { color: colors.text, fontSize: 13, lineHeight: 18 },
 });
